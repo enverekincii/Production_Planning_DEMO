@@ -1,0 +1,207 @@
+@{
+    ViewData["Title"] = "Üretim Planlama Dashboard";
+}
+
+<div class="dashboard-header">
+    <div class="header-title">
+        <h1>Sipariş & Üretim Planlama</h1>
+        <p>Gelen LCW siparişleri ve kaynak yönetimi optimizasyonu</p>
+    </div>
+    <div class="header-actions">
+        <button class="btn-secondary"><i class="fa-regular fa-calendar"></i> Takvimi Gör</button>
+        <a href="/Order/Create" class="btn-planner" style="border-radius: 8px; text-decoration: none;"><i class="fa-solid fa-plus"></i> Yeni Sipariş (LCW)</a>
+    </div>
+</div>
+
+<!-- Stat Cards -->
+<div class="stat-cards">
+    <div class="stat-card">
+        <div class="stat-icon icon-teal">
+            <i class="fa-regular fa-calendar-check"></i>
+        </div>
+        <div class="stat-title">Planlanan Siparişler</div>
+        <div class="stat-value">142</div>
+        <div class="stat-desc">Bu hafta LCW Portal'dan gelen</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon icon-light-teal">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+        </div>
+        <div class="stat-title">Kapasite Kullanımı</div>
+        <div class="stat-value">87%</div>
+        <div class="stat-desc text-success">+5% geçen haftaya göre</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon icon-light-teal">
+            <i class="fa-solid fa-users"></i>
+        </div>
+        <div class="stat-title">Aktif Fason / Atölye</div>
+        <div class="stat-value">12/15</div>
+        <div class="stat-desc">Şu anki kapasite</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon icon-light-teal" style="background: #fef3c7; color: #d97706;">
+            <i class="fa-solid fa-circle-exclamation"></i>
+        </div>
+        <div class="stat-title">Çakışma & Eksik (Kumaş)</div>
+        <div class="stat-value">3</div>
+        <div class="stat-desc text-warning">Dikkat gerektiriyor</div>
+    </div>
+</div>
+
+<!-- Main Grid -->
+<div class="dashboard-grid">
+    <!-- Schedule Section (Left) -->
+    <div class="schedule-section">
+        <div class="section-header">
+            <div>
+                <h2>Üretim Planı (LCW Siparişleri)</h2>
+                <p>Bugünün aktif kayıtları ve üretim aşamaları</p>
+            </div>
+            <div class="time-tabs">
+                <button>Gün</button>
+                <button class="active">Hafta</button>
+                <button>Ay</button>
+            </div>
+        </div>
+        
+        <div class="schedule-list">
+            <!-- Item 1 -->
+            <div class="schedule-item">
+                <div class="time-slot">
+                    <span>Sipariş Tarihi</span>
+                    08:00 - 10:00
+                </div>
+                <div class="job-info">
+                    <div class="job-title">
+                        <span class="job-id">PO-10452</span>
+                        <span class="badge badge-high">Yüksek Öncelik</span>
+                        <span class="badge badge-progress">Kesimde</span>
+                    </div>
+                    <div class="machine-info">
+                        Model: Erkek Basic Tişört (Siyah) • Adet: 2,000
+                    </div>
+                </div>
+                <button class="btn-modify">Düzenle</button>
+            </div>
+            
+            <!-- Item 2 -->
+            <div class="schedule-item">
+                <div class="time-slot">
+                    <span>Sipariş Tarihi</span>
+                    08:00 - 12:00
+                </div>
+                <div class="job-info">
+                    <div class="job-title">
+                        <span class="job-id">PO-10453</span>
+                        <span class="badge badge-medium">Normal</span>
+                        <span class="badge badge-progress">Planlamada</span>
+                    </div>
+                    <div class="machine-info">
+                        Model: Kadın Elbise (Kırmızı) • Adet: 1,500
+                    </div>
+                </div>
+                <button class="btn-modify">Düzenle</button>
+            </div>
+            
+            <!-- Item 3 -->
+            <div class="schedule-item">
+                <div class="time-slot">
+                    <span>Sipariş Tarihi</span>
+                    10:00 - 14:00
+                </div>
+                <div class="job-info">
+                    <div class="job-title">
+                        <span class="job-id">PO-10454</span>
+                        <span class="badge badge-high">Acil</span>
+                        <span class="badge badge-scheduled">Kumaş Bekliyor</span>
+                    </div>
+                    <div class="machine-info">
+                        Model: Çocuk Şort (Mavi) • Adet: 3,000
+                    </div>
+                </div>
+                <button class="btn-modify">Düzenle</button>
+            </div>
+            
+            <!-- Item 4 -->
+            <div class="schedule-item">
+                <div class="time-slot">
+                    <span>Sipariş Tarihi</span>
+                    12:00 - 16:00
+                </div>
+                <div class="job-info">
+                    <div class="job-title">
+                        <span class="job-id">PO-10455</span>
+                        <span class="badge badge-medium">Normal</span>
+                        <span class="badge badge-scheduled">Dikimde</span>
+                    </div>
+                    <div class="machine-info">
+                        Model: Keten Pantolon (Bej) • Adet: 800
+                    </div>
+                </div>
+                <button class="btn-modify">Düzenle</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Resources Section (Right) -->
+    <div class="resources-section">
+        <div class="section-header">
+            <div>
+                <h2>Kaynak Durumu</h2>
+                <p>Mevcut atölye ve kapasite durumu</p>
+            </div>
+        </div>
+        
+        <div class="resource-list">
+            <div class="resource-item">
+                <div class="resource-header">
+                    <span>Atölye A (Kesim)</span>
+                    <span>3/4</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+                <div class="resource-desc">75% Kullanım</div>
+            </div>
+            
+            <div class="resource-item">
+                <div class="resource-header">
+                    <span>Atölye B (Dikim)</span>
+                    <span>1/4</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%;"></div>
+                </div>
+                <div class="resource-desc">25% Kullanım</div>
+            </div>
+            
+            <div class="resource-item">
+                <div class="resource-header">
+                    <span>Dahili Kesimhane</span>
+                    <span>2/4</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 50%;"></div>
+                </div>
+                <div class="resource-desc">50% Kullanım</div>
+            </div>
+            
+            <div class="resource-item">
+                <div class="resource-header">
+                    <span>Mevcut Personel (Vardiya A)</span>
+                    <span>12/15</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 80%;"></div>
+                </div>
+                <div class="resource-desc">80% Kullanım</div>
+            </div>
+        </div>
+        
+        <button class="btn-optimize">Siparişi Onayla & Dağıt</button>
+    </div>
+</div>

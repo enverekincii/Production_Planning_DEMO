@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CPS Üretim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">C</div>
+                <div class="logo-text">
+                    <span class="logo-text-main">CPS Platform</span>
+                    <span class="logo-text-sub">Sipariş & Üretim</span>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="/" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "active" : "")"><i class="fa-solid fa-shapes"></i> Dashboard</a></li>
+                <li><a href="/Planning" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Planning" ? "active" : "")"><i class="fa-regular fa-calendar"></i> Planlama</a></li>
+                <li><a href="/Order" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Order" ? "active" : "")"><i class="fa-solid fa-briefcase"></i> Siparişler (LCW)</a></li>
+                <li><a href="/Workshops" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Workshops" ? "active" : "")"><i class="fa-solid fa-industry"></i> Atölyeler</a></li>
+                <li><a href="/Inventory" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Inventory" ? "active" : "")"><i class="fa-solid fa-box"></i> Depo / Kumaş</a></li>
+                <li><a href="/Reports" class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Reports" ? "active" : "")"><i class="fa-solid fa-chart-line"></i> Raporlar</a></li>
+            </ul>
+            <ul class="sidebar-menu" style="flex-grow: 0; border-top: 1px solid var(--border-color); padding-top: 10px; margin-top:0;">
+                <li><a href="/Maintenance"><i class="fa-solid fa-wrench"></i> Maintenance</a></li>
+                <li><a href="/Settings"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <div class="status-main">
+                        <div class="status-dot"></div> All Systems Operational
+                    </div>
+                    <div class="status-sub">
+                        92 machines connected • 0 alerts
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="btn-planner">Production Planner <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem;"></i></button>
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" placeholder="Search jobs, machines, operators..." />
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="bell-btn"><i class="fa-regular fa-bell"></i></button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Enver+Taha&background=00c29f&color=fff" alt="User Profile" />
+                        <div style="display: flex; flex-direction: column;">
+                            <span class="user-name">Enver Taha</span>
+                            <span class="user-role">Production Planner</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down" style="color: var(--text-muted); font-size: 0.8rem; margin-left: 5px;"></i>
+                    </div>
+                </div>
+            </div>
+
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
